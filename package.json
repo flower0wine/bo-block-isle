@@ -1,0 +1,28 @@
+{
+  "name": "bo-block-isle",
+  "version": "3.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "description": "BO! Block Isle — A 3D toy-block miniature diorama puzzle game built with Three.js, TypeScript, and Blender 5.0",
+  "homepage": "https://flower0wine.github.io/bo-block-isle/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flower0wine/bo-block-isle.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5179",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5179",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

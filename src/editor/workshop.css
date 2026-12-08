@@ -1,0 +1,175 @@
+.workshop {
+  --workshop-paper: #fffdf4;
+  --workshop-wash: #e3f7ec;
+  --workshop-border: #bedfce;
+  --workshop-ink: #23483a;
+  --workshop-accent: #216348;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  color: var(--workshop-ink);
+  pointer-events: none;
+}
+
+.workshop[data-theme='peach'] {
+  --workshop-wash: #ffeade;
+  --workshop-border: #ebc8af;
+  --workshop-ink: #643c28;
+  --workshop-accent: #8a472c;
+}
+
+.workshop[data-theme='twilight'] {
+  --workshop-wash: #eee9fb;
+  --workshop-border: #cec4e8;
+  --workshop-ink: #483975;
+  --workshop-accent: #5b478b;
+}
+
+.workshop-header,
+.workshop-tray {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  width: min(100% - 24px, 980px);
+  margin-inline: auto;
+}
+
+.workshop-header { top: max(12px, env(safe-area-inset-top)); }
+
+.workshop-bar,
+.workshop-tray {
+  padding: 10px;
+  border: 1px solid var(--workshop-border);
+  border-radius: 17px;
+  box-shadow: 0 4px 0 #23483a28, 0 7px 18px #23483a20;
+  background: var(--workshop-paper);
+  pointer-events: auto;
+}
+
+.workshop-bar,
+.workshop-actions,
+.workshop-settings,
+.workshop-layers,
+.workshop-parameters,
+.workshop-parameters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.workshop-bar { justify-content: space-between; }
+.workshop-bar strong { margin-inline: 7px; white-space: nowrap; }
+.workshop-actions { justify-content: flex-end; flex-wrap: wrap; }
+
+.workshop button,
+.workshop select,
+.workshop input {
+  min-height: 38px;
+  padding: 5px 10px;
+  border: 1px solid var(--workshop-border);
+  border-radius: 9px;
+  background: var(--workshop-paper);
+  color: inherit;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+.workshop button:hover,
+.workshop select:hover { background: var(--workshop-wash); }
+
+.workshop button[aria-pressed='true'],
+.workshop [data-workshop='play'] {
+  color: #fff;
+  background: var(--workshop-accent);
+  border-color: var(--workshop-accent);
+}
+
+.workshop :is(button, select, input):focus-visible {
+  outline: 2px solid #2b79d4;
+  outline-offset: 2px;
+}
+
+.workshop-result {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin-block-start: 9px;
+  text-align: center;
+}
+
+.workshop-result p {
+  max-width: 100%;
+  padding: 5px 12px;
+  margin: 0;
+  border: 1px solid var(--workshop-border);
+  border-radius: 9px;
+  background: var(--workshop-paper);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.workshop-result p[data-mood='error'] { color: #963b33; }
+.workshop-result p[data-mood='success'] { color: #226343; }
+.workshop-result input { width: min(100%, 520px); }
+.workshop-tray { bottom: max(12px, env(safe-area-inset-bottom)); }
+
+.workshop-settings {
+  min-height: 38px;
+  margin-block-end: 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.workshop-layers span,
+.workshop-parameters label,
+.workshop-coordinates {
+  color: var(--workshop-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.workshop-layers span { margin-inline: 4px; }
+.workshop-parameters { flex-wrap: wrap; }
+.workshop-coordinates { margin-inline-start: auto; }
+
+.workshop-parts {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.workshop-parts button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding-inline: 1px;
+  white-space: nowrap;
+  font-size: clamp(0.66rem, 1.4vw, 0.81rem);
+}
+
+.workshop-parts button span { font-size: 1.28rem; line-height: 1.2; }
+
+@media (max-width: 710px) {
+  .workshop-bar { flex-wrap: wrap; justify-content: center; }
+  .workshop-actions { justify-content: center; }
+  .workshop-tray { padding: 7px; }
+  .workshop-parts { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .workshop-parts button { min-height: 46px; }
+}
+
+@media (max-width: 390px) {
+  .workshop-actions, .workshop-settings { gap: 4px; }
+  .workshop button, .workshop select { padding-inline: 5px; }
+  .workshop-coordinates { display: none; }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .workshop-bar { flex-wrap: nowrap; }
+  .workshop-parts { grid-template-columns: repeat(14, minmax(0, 1fr)); }
+  .workshop-parts button { min-height: 42px; }
+}
